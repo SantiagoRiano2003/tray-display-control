@@ -1,0 +1,30 @@
+﻿[package]
+name = "tray-display-control"
+version = "2.0.2"
+edition = "2021"
+
+[dependencies]
+ddc-hi = "0.4"
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "symbols"
+
+[build-dependencies]
+winresource = "0.1"
+
+
+
